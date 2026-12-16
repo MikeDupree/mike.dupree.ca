@@ -1,5 +1,4 @@
 import styled from '@emotion/styled';
-import { SocialIcon } from 'react-social-icons';
 import ProfileName from './ProfileName';
 import ProfilePicture from './ProfilePicture';
 import { mediaQueries } from '@/theme';
@@ -38,10 +37,10 @@ const Profile = (props: Props) => {
     <StyledProfile>
       <div className='social'>
         <div className='social-container'>
-          <SocialIcon bgColor='white' url="https://github.com/MikeDupree" />
-          <SocialIcon bgColor='white' url="https://gitlab.com/mikedupree" />
-          <SocialIcon bgColor='white' url="https://twitter.com/_mdupree" />
-          <SocialIcon bgColor='white' url="https://www.linkedin.com/in/mike-dupree-02455899/" />
+          <a href="https://github.com/MikeDupree" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://gitlab.com/mikedupree" target="_blank" rel="noreferrer">GitLab</a>
+          <a href="https://twitter.com/_mdupree" target="_blank" rel="noreferrer">Twitter</a>
+          <a href="https://www.linkedin.com/in/mike-dupree-02455899/" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
       </div>
       <ProfileName />

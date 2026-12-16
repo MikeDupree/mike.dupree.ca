@@ -1,0 +1,7 @@
+.card { display: grid; overflow: hidden; margin: 2rem 0; border: 1px solid rgba(218, 212, 139, 0.25); background: rgba(218, 212, 139, 0.04); color: #dad48b; }
+.image { width: 100%; height: auto; opacity: 0.65; }
+.content { padding: 1.25rem; }
+.content h2 { margin: 0; color: #fff; font-size: 1.35rem; font-weight: 400; }
+.content p { color: rgba(218, 212, 139, 0.72); line-height: 1.6; }
+.content a { color: #dad48b; text-decoration: none; }
+.content a:hover, .content a:focus-visible { color: #fff; outline: none; }
