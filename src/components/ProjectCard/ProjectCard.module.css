@@ -1,7 +1,14 @@
-.card { display: grid; overflow: hidden; margin: 2rem 0; border: 1px solid rgba(218, 212, 139, 0.25); background: rgba(218, 212, 139, 0.04); color: #dad48b; }
-.image { width: 100%; height: auto; opacity: 0.65; }
-.content { padding: 1.25rem; }
-.content h2 { margin: 0; color: #fff; font-size: 1.35rem; font-weight: 400; }
-.content p { color: rgba(218, 212, 139, 0.72); line-height: 1.6; }
-.content a { color: #dad48b; text-decoration: none; }
-.content a:hover, .content a:focus-visible { color: #fff; outline: none; }
+.card { display: grid; overflow: hidden; border: 1px solid rgba(218, 212, 139, 0.2); background: rgba(218, 212, 139, 0.035); color: #dad48b; transition: border-color 180ms ease, background 180ms ease, transform 180ms ease; }
+.card:hover, .card:focus-visible { border-color: rgba(218, 212, 139, 0.75); background: rgba(218, 212, 139, 0.08); outline: none; transform: translateY(-3px); }
+.imageWrap { position: relative; min-height: 190px; overflow: hidden; border-bottom: 1px solid rgba(218, 212, 139, 0.14); background: #080808; }
+.image { object-fit: cover; opacity: 0.58; transition: opacity 180ms ease, transform 300ms ease; }
+.card:hover .image, .card:focus-visible .image { opacity: 0.78; transform: scale(1.03); }
+.body { display: flex; min-height: 190px; flex-direction: column; justify-content: space-between; padding: 1.25rem; }
+.kicker { margin: 0 0 0.5rem; color: rgba(218, 212, 139, 0.55); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; }
+.body h2 { margin: 0; color: #fff; font-size: 1.35rem; font-weight: 400; }
+.description { max-width: 35rem; margin: 0.65rem 0 0; color: rgba(218, 212, 139, 0.72); font-size: 0.9rem; line-height: 1.55; }
+.footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+.stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.stack span { padding: 0.3rem 0.45rem; border: 1px solid rgba(218, 212, 139, 0.22); color: rgba(218, 212, 139, 0.7); font-size: 0.65rem; letter-spacing: 0.05em; }
+.arrow { color: #dad48b; font-size: 1.5rem; line-height: 1; }
+@media (min-width: 701px) { .card { grid-template-columns: 1fr 1fr; } .imageWrap { min-height: 280px; border-right: 1px solid rgba(218, 212, 139, 0.14); border-bottom: 0; } }

@@ -1,0 +1,9 @@
+.page { min-height: 100vh; padding: 1.5rem clamp(1.25rem, 5vw, 5rem) 4rem; background: #000; color: #dad48b; }
+.header { display: flex; max-width: 1200px; margin: 0 auto; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(218, 212, 139, 0.2); padding-bottom: 1rem; }
+.header p, .back { margin: 0; color: rgba(218, 212, 139, 0.65); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.back:hover, .back:focus-visible { color: #fff; outline: none; }
+.intro { max-width: 1200px; margin: clamp(4rem, 10vw, 8rem) auto 3rem; }
+.eyebrow { margin: 0 0 0.75rem; color: rgba(218, 212, 139, 0.58); font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; }
+.intro h1 { margin: 0; color: #fff; font-size: clamp(3rem, 8vw, 6rem); font-weight: 400; letter-spacing: -0.05em; line-height: 0.95; }
+.intro > p:last-child { max-width: 32rem; margin: 1.5rem 0 0; color: rgba(218, 212, 139, 0.72); font-size: 1rem; line-height: 1.6; }
+.grid { display: grid; max-width: 1200px; margin: 0 auto; gap: 1.25rem; }

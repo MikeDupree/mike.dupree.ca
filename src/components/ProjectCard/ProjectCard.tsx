@@ -1,18 +1,27 @@
 import Image from 'next/image';
+import Link from 'next/link';
+import { Project } from '../../projects';
 import styles from './ProjectCard.module.css';
 
-type Project = { title: string; description: string; image: string; git: string; };
 type Props = { project: Project };
 
 const ProjectCard = ({ project }: Props) => (
-  <article className={styles.card}>
-    <Image className={styles.image} src={project.image} width={600} height={340} alt={project.title} />
-    <div className={styles.content}>
-      <h2>{project.title}</h2>
-      <p>{project.description}</p>
-      {project.git && <a href={project.git} target="_blank" rel="noreferrer">Git Repo ↗</a>}
+  <Link className={styles.card} href={`/projects/${project.slug}`}>
+    <div className={styles.imageWrap}>
+      <Image src={project.image} alt={`${project.title} preview`} fill sizes="(max-width: 700px) 100vw, 50vw" className={styles.image} />
     </div>
-  </article>
+    <div className={styles.body}>
+      <div>
+        <p className={styles.kicker}>Project</p>
+        <h2>{project.title}</h2>
+        <p className={styles.description}>{project.description}</p>
+      </div>
+      <div className={styles.footer}>
+        <div className={styles.stack}>{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
+        <span className={styles.arrow} aria-hidden="true">↗</span>
+      </div>
+    </div>
+  </Link>
 );
 
 export default ProjectCard;

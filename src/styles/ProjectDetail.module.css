@@ -1,0 +1,26 @@
+.page { min-height: 100vh; padding: 1.5rem clamp(1.25rem, 5vw, 5rem) 5rem; background: #000; color: #dad48b; }
+.header { max-width: 1000px; margin: 0 auto; border-bottom: 1px solid rgba(218, 212, 139, 0.2); padding-bottom: 1rem; }
+.back { color: rgba(218, 212, 139, 0.7); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.back:hover, .back:focus-visible { color: #fff; outline: none; }
+.hero { max-width: 1000px; margin: clamp(4rem, 10vw, 8rem) auto 3rem; }
+.eyebrow { margin: 0 0 0.75rem; color: rgba(218, 212, 139, 0.58); font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; }
+.hero h1 { margin: 0; color: #fff; font-size: clamp(3rem, 8vw, 6rem); font-weight: 400; letter-spacing: -0.05em; line-height: 0.95; }
+.hero p:last-child { max-width: 38rem; margin: 1.5rem 0 0; color: rgba(218, 212, 139, 0.72); font-size: 1.1rem; line-height: 1.6; }
+.stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.stack span { border: 1px solid rgba(218, 212, 139, 0.25); padding: 0.35rem 0.5rem; color: rgba(218, 212, 139, 0.72); font-size: 0.7rem; }
+.tabArea { max-width: 1000px; margin: 0 auto; }
+.tabs { display: flex; align-items: center; gap: 0.25rem; border-bottom: 1px solid rgba(218, 212, 139, 0.22); overflow-x: auto; }
+.tabs button, .github { border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 0.85rem 0.75rem; color: rgba(218, 212, 139, 0.58); font: inherit; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+.tabs button:hover, .tabs button:focus-visible, .github:hover, .github:focus-visible { color: #fff; outline: none; }
+.tabs .activeTab { border-bottom-color: #dad48b; color: #dad48b; }
+.github { margin-left: auto; color: #dad48b; text-decoration: none; }
+.panel { min-height: 280px; padding: 2rem 0; }
+.copy { max-width: 650px; }
+.copy h2 { margin: 0 0 0.75rem; color: #fff; font-size: 1.15rem; font-weight: 400; }
+.copy h2:not(:first-child) { margin-top: 2rem; }
+.copy p { margin: 0; color: rgba(218, 212, 139, 0.72); font-size: 1rem; line-height: 1.8; }
+.screenshots { display: grid; gap: 1rem; }
+.screenshots img { display: block; width: 100%; height: auto; border: 1px solid rgba(218, 212, 139, 0.2); }
+.video { position: relative; aspect-ratio: 16 / 9; }
+.video iframe { width: 100%; height: 100%; border: 1px solid rgba(218, 212, 139, 0.2); }
+@media (max-width: 600px) { .github { margin-left: 0; } .tabs { gap: 0; } .tabs button, .github { padding-inline: 0.55rem; font-size: 0.65rem; } }
