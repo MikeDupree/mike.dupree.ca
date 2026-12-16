@@ -1,10 +1,11 @@
 import axios from 'axios';
-import fs from 'fs';
+
+const isDevelopment = process.env.NODE_ENV === 'development';
 
 export const getArticle = async (path: string) => {
-  if (process.env.DEV) {
-    const article = fs.readFileSync(`./src/software-articles/${path}`,{encoding:'utf8', flag:'r'});
-    return {data: article};
+  if (isDevelopment) {
+    const { mockArticles } = await import('./dev/mockArticles');
+    return { data: mockArticles[path] ?? '' };
   }
   return axios.get(`https://gitlab.com/api/v4/projects/42222315/repository/files/${encodeURIComponent(path)}/raw?ref=main`, {
     headers: {
@@ -38,33 +39,15 @@ export interface ArticleTreeItem extends GitlabTreeItem {
   */
 export const getArticlesTree = async (): Promise<GitlabTreeItem[]> => {
 
-  if (process.env.DEV) {
-    const local_articles = fs.readdirSync('./src/software-articles');
-    const response_arr = [];
-    for (const node of local_articles) {
-      if (fs.lstatSync(`./src/software-articles/${node}`).isDirectory()) {
-        if (node === '.git') continue;
-        // Is Directory
-        const dir_contents = fs.readdirSync(`./src/software-articles/${node}`);
-
-        for (const node2 of dir_contents) {
-          if (fs.lstatSync(`./src/software-articles/${node}/${node2}`).isDirectory()) {
-            // Is Directory
-            const dir_contents2 = fs.readdirSync(`./src/software-articles/${node}/${node2}`);
-            for (const file of dir_contents2) {
-              response_arr.push({
-                id: response_arr.length.toString(),
-                name: file,
-                type: 'blob',
-                path: `${node}/${node2}/${file}`,
-                mode: '000000'
-              });
-            }
-          }
-        }
-      }
-    }
-    return response_arr;
+  if (isDevelopment) {
+    const { mockArticles } = await import('./dev/mockArticles');
+    return Object.keys(mockArticles).map((path, index) => ({
+      id: `mock-${index}`,
+      name: path.split('/').pop() ?? path,
+      type: 'blob',
+      path,
+      mode: '000000',
+    }));
   }
 
   const response = (await axios.get(`https://gitlab.com/api/v4/projects/42222315/repository/tree?ref=main&recursive=true`, {
